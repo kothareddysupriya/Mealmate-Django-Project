@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+</head>
+<body>
+    <h2>{{ username }}'s Cart</h2>
+    <a href="{% url 'index' %}">Logout</a><br><br>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Item Name</th>
+            <th>Price</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">Your cart is empty.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total Amount: ₹{{ total_price }}</h3>
+
+    {% if items %}
+        <a href="{% url 'checkout' username %}"><button>Proceed to Checkout</button></a>
+    {% endif %}
+</body>
+</html>

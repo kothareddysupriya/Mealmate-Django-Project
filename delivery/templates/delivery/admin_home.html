@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'delivery/style.css' %}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>🍔 Mealmate Admin</h1>
+        <div class="nav-links">
+            <a href="{% url 'add_restaurant' %}">+ Add Restaurant</a>
+            <a href="{% url 'show_restaurants' %}">All Restaurants</a>
+            <a href="{% url 'index' %}">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Manage Restaurants</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Picture</th>
+                <th>Cuisine</th>
+                <th>Rating</th>
+                <th>Operations</th>
+            </tr>
+            {% for r in restaurants %}
+            <tr>
+                <td><strong>{{ r.name }}</strong></td>
+                <td><img src="{{ r.picture }}" width="80" height="80"></td>
+                <td>{{ r.cuisine }}</td>
+                <td>⭐ {{ r.rating }}</td>
+                <td>
+                    <a href="{% url 'open_update_menu' r.id %}" class="btn btn-small">Menu</a>
+                    <a href="{% url 'update_restaurant' r.id %}" class="btn btn-secondary btn-small">Edit</a>
+                    <a href="{% url 'delete_restaurant' r.id %}" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No restaurants added yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Restaurant</title>
+</head>
+<body>
+    <h2>Update Restaurant</h2>
+    <form method="POST" action="{% url 'update_restaurant' restaurant.id %}">
+        {% csrf_token %}
+        <label>Restaurant Name:</label><br>
+        <input type="text" name="name" value="{{ restaurant.name }}" required><br><br>
+
+        <label>Picture URL:</label><br>
+        <input type="url" name="picture" value="{{ restaurant.picture }}" required><br><br>
+
+        <label>Cuisine Type:</label><br>
+        <input type="text" name="cuisine" value="{{ restaurant.cuisine }}" required><br><br>
+
+        <label>Rating (0 to 5):</label><br>
+        <input type="number" step="0.1" name="rating" value="{{ restaurant.rating }}" required><br><br>
+
+        <button type="submit">Update Restaurant</button>
+    </form>
+</body>
+</html>

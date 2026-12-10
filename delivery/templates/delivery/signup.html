@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mealmate - Sign Up</title>
+    <link rel="stylesheet" href="{% static 'delivery/style.css' %}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>🍔 Mealmate</h1>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'signin' %}">Sign In</a>
+        </div>
+    </div>
+
+    <div class="form-box">
+        <h2>Create Account</h2>
+        <form method="POST" action="{% url 'signup' %}">
+            {% csrf_token %}
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Mobile</label>
+            <input type="text" name="mobile" required>
+
+            <label>Address</label>
+            <textarea name="address" rows="3" required></textarea>
+
+            <button type="submit" style="width: 100%;">Sign Up</button>
+        </form>
+        <p style="text-align: center; margin-top: 15px;">
+            Already have an account? <a href="{% url 'signin' %}">Sign In</a>
+        </p>
+    </div>
+</body>
+</html>

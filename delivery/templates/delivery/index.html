@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mealmate - Welcome</title>
+    <link rel="stylesheet" href="{% static 'delivery/style.css' %}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>🍔 Mealmate</h1>
+        <div class="nav-links">
+            <a href="{% url 'signin' %}">Sign In</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="container hero">
+        <h1>Delicious Food, Delivered Fast.</h1>
+        <p>Order from your favorite local restaurants with just a few clicks.</p>
+        <a href="{% url 'signin' %}" class="btn">Order Now</a>
+        <a href="{% url 'signup' %}" class="btn btn-secondary">Create Account</a>
+    </div>
+</body>
+</html>

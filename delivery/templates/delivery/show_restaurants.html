@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Restaurants</title>
+</head>
+<body>
+    <h2>All Restaurants</h2>
+    <a href="{% url 'add_restaurant' %}">+ Add Another Restaurant</a><br><br>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Name</th>
+            <th>Picture</th>
+            <th>Cuisine</th>
+            <th>Rating</th>
+        </tr>
+        {% for r in restaurants %}
+        <tr>
+            <td>{{ r.name }}</td>
+            <td><img src="{{ r.picture }}" width="80" height="80"></td>
+            <td>{{ r.cuisine }}</td>
+            <td>{{ r.rating }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
